@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sun, Moon, Menu, X, Shield, Code, ArrowUpRight } from 'lucide-react';
+import { Sun, Moon, Menu, X, Shield, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
 interface NavbarProps {
@@ -51,8 +51,8 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
     <header
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'py-3.5 bg-white/80 dark:bg-[#080A10]/80 backdrop-blur-xl border-b border-amber-900/10 dark:border-indigo-500/20 shadow-md shadow-slate-900/5'
-          : 'py-6 bg-transparent'
+          ? 'py-3 bg-[#080714]/85 backdrop-blur-xl border-b border-violet-500/20 shadow-lg shadow-black/25'
+          : 'py-5 bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
@@ -61,25 +61,25 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
           href="#hero"
           className="flex items-center gap-3 group focus:outline-none"
         >
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-violet-600 to-cyan-400 p-[1.5px] shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-300">
-            <div className="w-full h-full bg-[#FAF7F2] dark:bg-[#080A10] rounded-[10px] flex items-center justify-center">
-              <span className="font-display font-black text-base bg-gradient-to-r from-indigo-600 to-violet-600 dark:from-indigo-400 dark:to-cyan-300 bg-clip-text text-transparent">
+          <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 via-purple-500 to-indigo-500 p-[1.5px] shadow-md shadow-violet-500/25 group-hover:scale-105 transition-transform duration-300">
+            <div className="w-full h-full bg-[#0D0B1E] border border-violet-500/30 rounded-[10px] flex items-center justify-center">
+              <span className="font-display font-black text-sm bg-gradient-to-r from-violet-300 via-purple-200 to-white bg-clip-text text-transparent">
                 SA
               </span>
             </div>
           </div>
           <div className="flex flex-col">
-            <span className="font-display font-extrabold text-lg tracking-tight text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+            <span className="font-display font-extrabold text-base tracking-tight text-white group-hover:text-violet-300 transition-colors">
               Shahil Ahamad
             </span>
-            <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 -mt-1 tracking-wider uppercase">
+            <span className="text-[10px] font-mono text-violet-300/80 -mt-1 tracking-wider uppercase">
               Full-Stack Developer
             </span>
           </div>
         </a>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/60 dark:bg-[#0F1322]/70 backdrop-blur-xl border border-amber-900/10 dark:border-indigo-500/20 shadow-inner">
+        <nav className="hidden lg:flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/[0.045] backdrop-blur-xl border border-violet-500/20 shadow-inner">
           {navLinks.map((link) => {
             const isActive = activeSection === link.href.substring(1);
             return (
@@ -88,14 +88,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
                 href={link.href}
                 className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
                   isActive
-                    ? 'text-white'
-                    : 'text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white'
+                    ? 'text-white font-semibold'
+                    : 'text-slate-300 hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeNavIndicator"
-                    className="absolute inset-0 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full -z-10 shadow-md shadow-indigo-500/30"
+                    className="absolute inset-0 bg-gradient-to-r from-violet-600 to-purple-600 rounded-full -z-10 shadow-md shadow-violet-500/30"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -111,30 +111,30 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
           <button
             onClick={toggleTheme}
             aria-label="Toggle Theme"
-            className="p-2.5 rounded-xl bg-white/70 dark:bg-[#0F1322]/80 backdrop-blur-md border border-amber-900/15 dark:border-indigo-500/25 text-slate-700 dark:text-amber-300 hover:text-indigo-600 dark:hover:text-amber-200 transition-all duration-200 shadow-sm hover:scale-105"
-            title={`Switch to ${theme === 'dark' ? 'Warm Light Cream' : 'Dark Cyber'} mode`}
+            className="p-2 rounded-xl bg-white/[0.045] backdrop-blur-md border border-violet-500/20 text-violet-200 hover:text-white hover:border-violet-400/40 hover:bg-violet-500/10 transition-all duration-200 shadow-sm hover:scale-105"
+            title={`Switch to ${theme === 'dark' ? 'Light' : 'Dark'} mode`}
           >
             {theme === 'dark' ? (
-              <Sun className="w-4 h-4 transition-transform rotate-0 hover:rotate-90 duration-300" />
+              <Sun className="w-4 h-4 text-violet-200 transition-transform rotate-0 hover:rotate-90 duration-300" />
             ) : (
-              <Moon className="w-4 h-4 text-slate-800 transition-transform hover:-rotate-12 duration-300" />
+              <Moon className="w-4 h-4 text-violet-200 transition-transform hover:-rotate-12 duration-300" />
             )}
           </button>
 
           {/* Admin CMS Portal Link */}
           <button
             onClick={onAdminClick}
-            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 bg-white/50 dark:bg-white/5 border border-amber-900/10 dark:border-white/10 hover:border-indigo-500/40 transition-all"
+            className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-medium text-slate-300 hover:text-white bg-white/[0.045] border border-violet-500/20 hover:border-violet-400/40 hover:bg-violet-500/10 transition-all"
             title="Admin CMS Dashboard"
           >
-            <Shield className="w-3.5 h-3.5 text-indigo-500" />
+            <Shield className="w-3.5 h-3.5 text-violet-400" />
             <span>Admin</span>
           </button>
 
           {/* Hire / Contact CTA */}
           <a
             href="#contact"
-            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white shadow-md shadow-indigo-500/25 transition-all hover:scale-105 active:scale-95"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 via-purple-600 to-violet-500 text-white shadow-md shadow-violet-500/25 hover:shadow-violet-500/40 hover:scale-105 active:scale-95 border border-violet-400/30 transition-all"
           >
             <span>Let's Talk</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -146,15 +146,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
           <button
             onClick={toggleTheme}
             aria-label="Toggle Theme"
-            className="p-2 rounded-lg bg-white/70 dark:bg-[#0F1322]/80 border border-amber-900/15 dark:border-indigo-500/25 text-slate-700 dark:text-amber-300"
+            className="p-2 rounded-lg bg-white/[0.045] border border-violet-500/20 text-violet-200"
           >
-            {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            {theme === 'dark' ? <Sun className="w-4 h-4 text-violet-200" /> : <Moon className="w-4 h-4 text-violet-200" />}
           </button>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             aria-label="Toggle Mobile Menu"
-            className="p-2 rounded-lg bg-white/70 dark:bg-[#0F1322]/80 border border-amber-900/15 dark:border-indigo-500/25 text-slate-900 dark:text-white"
+            className="p-2 rounded-lg bg-white/[0.045] border border-violet-500/20 text-white"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -168,7 +168,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-white/95 dark:bg-[#080A10]/95 backdrop-blur-2xl border-b border-amber-900/10 dark:border-indigo-500/20 px-6 py-6 overflow-hidden"
+            className="lg:hidden bg-[#080714]/95 backdrop-blur-2xl border-b border-violet-500/20 px-6 py-6 overflow-hidden"
           >
             <div className="flex flex-col gap-3">
               {navLinks.map((link) => (
@@ -176,27 +176,27 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
                   key={link.name}
                   href={link.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-800 dark:text-slate-200 hover:bg-indigo-500/10 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                  className="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-200 hover:bg-violet-500/15 hover:text-white transition-colors"
                 >
                   {link.name}
                 </a>
               ))}
-              <hr className="border-amber-900/10 dark:border-white/10 my-2" />
+              <hr className="border-violet-500/20 my-2" />
               <div className="flex items-center justify-between pt-2">
                 <button
                   onClick={() => {
                     setMobileMenuOpen(false);
                     onAdminClick?.();
                   }}
-                  className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 font-semibold"
+                  className="flex items-center gap-2 text-xs font-mono text-violet-300 font-semibold hover:text-white"
                 >
-                  <Shield className="w-4 h-4" />
+                  <Shield className="w-4 h-4 text-violet-400" />
                   <span>Admin CMS Login</span>
                 </button>
                 <a
                   href="#contact"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white"
+                  className="px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-violet-600 to-purple-600 text-white"
                 >
                   Get in Touch
                 </a>
@@ -208,3 +208,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onAdminClick }) => {
     </header>
   );
 };
+
+
+
+

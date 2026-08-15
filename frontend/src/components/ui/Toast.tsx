@@ -37,15 +37,17 @@ export const Toast: React.FC<ToastProps> = ({ toasts, onDismiss }) => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             className={`
-              pointer-events-auto flex items-start gap-3 p-4 rounded-xl backdrop-blur-xl border
-              shadow-xl text-slate-900 dark:text-white bg-white/90 dark:bg-[#0F1322]/90
+              pointer-events-auto flex items-start gap-3 p-4 rounded-xl
+              border backdrop-blur-2xl
+              shadow-[0_10px_35px_rgba(0,0,0,0.5)] text-white bg-[#0D0B1C]/95
+              transition-all duration-300 w-80 sm:w-96
               ${borders[toast.type]}
             `}
           >
             <div className="mt-0.5">{icons[toast.type]}</div>
             <div className="flex-1 min-w-0">
               <h4 className="text-sm font-semibold">{toast.title}</h4>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5">{toast.message}</p>
+              <p className="text-xs text-slate-400 mt-0.5">{toast.message}</p>
             </div>
             <button
               onClick={() => onDismiss(toast.id)}

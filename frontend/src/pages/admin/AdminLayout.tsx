@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { 
   LayoutDashboard, 
   FolderGit2, 
@@ -12,9 +12,7 @@ import {
   Sun, 
   Moon, 
   Menu, 
-  X,
-  ShieldCheck,
-  Code2
+  ShieldCheck
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { authService } from '../../services/api';
@@ -86,19 +84,19 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-100/70 dark:bg-[#080A10] text-slate-900 dark:text-white flex flex-col md:flex-row">
+    <div className="min-h-screen bg-[#080711] text-white flex flex-col md:flex-row">
       
       {/* Sidebar Desktop */}
-      <aside className="hidden md:flex flex-col w-64 bg-white/80 dark:bg-[#0C0F1D] border-r border-amber-900/10 dark:border-indigo-500/20 backdrop-blur-xl p-5 justify-between shrink-0 h-screen sticky top-0">
+      <aside className="hidden md:flex flex-col w-64 bg-[#0C0A1C]/90 border-r border-violet-500/20 backdrop-blur-xl p-5 justify-between shrink-0 h-screen sticky top-0">
         <div className="space-y-6">
           
           {/* Logo & Status */}
-          <div className="flex items-center gap-3 pb-4 border-b border-amber-900/10 dark:border-white/10">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
+          <div className="flex items-center gap-3 pb-4 border-b border-violet-500/15">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-purple-600 flex items-center justify-center text-white font-bold text-sm shadow-md">
               SA
             </div>
             <div>
-              <h2 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+              <h2 className="font-display font-bold text-sm text-white">
                 Shahil Ahamad
               </h2>
               <span className="text-[10px] font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
@@ -118,7 +116,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   onClick={() => setActiveTab(item.id)}
                   className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-mono font-medium transition-all ${
                     active
-                      ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/30'
+                      ? 'bg-violet-600 text-white shadow-md shadow-violet-500/30'
                       : 'text-slate-600 dark:text-slate-400 hover:bg-slate-200/60 dark:hover:bg-white/5 hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
@@ -144,10 +142,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         </div>
 
         {/* Sidebar Bottom Actions */}
-        <div className="space-y-2 pt-4 border-t border-amber-900/10 dark:border-white/10">
+        <div className="space-y-2 pt-4 border-t border-violet-500/15 dark:border-white/10">
           <button
             onClick={onExit}
-            className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5"
+            className="w-full flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-violet-600 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/5"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             <span>View Live Portfolio</span>
@@ -167,7 +165,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       <div className="flex-1 flex flex-col min-w-0">
         
         {/* Top Header */}
-        <header className="h-16 bg-white/70 dark:bg-[#0C0F1D]/80 border-b border-amber-900/10 dark:border-indigo-500/20 backdrop-blur-xl px-6 flex items-center justify-between sticky top-0 z-30">
+        <header className="h-16 bg-white/70 dark:bg-[#0E1328]/80 border-b border-violet-500/15 dark:border-violet-400/20 backdrop-blur-xl px-6 flex items-center justify-between sticky top-0 z-30">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
@@ -175,7 +173,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
             >
               <Menu className="w-5 h-5" />
             </button>
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-violet-600 dark:text-violet-300">
               CMS • {navItems.find(i => i.id === activeTab)?.label}
             </span>
           </div>
@@ -183,7 +181,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <div className="flex items-center gap-3">
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-xl bg-slate-200/60 dark:bg-white/5 text-slate-700 dark:text-amber-300 border border-amber-900/10 dark:border-white/10 text-xs"
+              className="p-2 rounded-xl bg-slate-200/60 dark:bg-white/5 text-slate-700 dark:text-violet-300 border border-violet-500/15 dark:border-white/10 text-xs"
               title="Toggle Theme"
             >
               {theme === 'dark' ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
@@ -191,7 +189,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
             <button
               onClick={onExit}
-              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20 hover:bg-indigo-500/20"
+              className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-mono font-medium bg-violet-500/10 text-violet-600 dark:text-violet-300 border border-violet-500/20 hover:bg-violet-500/20"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Site</span>
@@ -268,3 +266,4 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     </div>
   );
 };
+

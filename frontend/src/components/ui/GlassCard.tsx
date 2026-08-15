@@ -5,7 +5,7 @@ interface GlassCardProps extends HTMLMotionProps<'div'> {
   children: React.ReactNode;
   className?: string;
   glow?: boolean;
-  glowColor?: 'indigo' | 'violet' | 'cyan' | 'gold';
+  glowColor?: 'indigo' | 'violet' | 'lavender' | 'cyan';
   hoverEffect?: boolean;
 }
 
@@ -13,34 +13,38 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   children,
   className = '',
   glow = false,
-  glowColor = 'indigo',
+  glowColor = 'violet',
   hoverEffect = true,
   ...props
 }) => {
   const glowStyles = {
-    indigo: 'hover:shadow-[0_0_30px_rgba(99,102,241,0.25)] hover:border-indigo-500/40',
-    violet: 'hover:shadow-[0_0_30px_rgba(139,92,246,0.25)] hover:border-violet-500/40',
-    cyan: 'hover:shadow-[0_0_30px_rgba(6,182,212,0.25)] hover:border-cyan-500/40',
-    gold: 'hover:shadow-[0_0_30px_rgba(197,155,39,0.25)] hover:border-amber-500/40',
+    violet: 'hover:shadow-[0_0_30px_rgba(167,139,250,0.16)] hover:border-violet-400/35',
+    lavender: 'hover:shadow-[0_0_30px_rgba(196,181,253,0.18)] hover:border-violet-300/35',
+    indigo: 'hover:shadow-[0_0_30px_rgba(129,140,248,0.16)] hover:border-indigo-400/35',
+    cyan: 'hover:shadow-[0_0_30px_rgba(56,189,248,0.18)] hover:border-cyan-400/35',
   };
 
   return (
     <motion.div
       className={`
         relative rounded-2xl overflow-hidden
-        bg-white/70 dark:bg-[#0F1322]/75 
-        backdrop-blur-xl border border-amber-900/10 dark:border-indigo-500/15
-        shadow-sm dark:shadow-2xl
+        bg-white/[0.045]
+        backdrop-blur-xl border border-violet-500/15 dark:border-violet-400/20
+        shadow-[0_8px_32px_0_rgba(0,0,0,0.37)]
         transition-all duration-300
-        ${hoverEffect ? `${glowStyles[glowColor]} hover:-translate-y-1` : ''}
+        ${hoverEffect ? `${glowStyles[glowColor]} hover:-translate-y-1 hover:bg-white/[0.065]` : ''}
         ${className}
       `}
       {...props}
     >
       {glow && (
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-indigo-500/10 dark:bg-indigo-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -right-24 w-48 h-48 bg-violet-500/10 rounded-full blur-3xl pointer-events-none" />
       )}
       {children}
     </motion.div>
   );
 };
+
+
+
+

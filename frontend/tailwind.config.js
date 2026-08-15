@@ -8,80 +8,76 @@ export default {
   theme: {
     extend: {
       colors: {
-        cream: {
-          50: '#FDFBF7',
-          100: '#FAF6EE',
-          200: '#F4ECE0',
-          300: '#E8DCCB',
-          400: '#D6C4AD',
-          500: '#C2AC8F',
-          600: '#9E886D',
-          700: '#75634E',
-          800: '#4D4032',
-          900: '#2A221A',
+        obsidian: {
+          950: '#05040B',
+          900: '#080711',
+          850: '#0B0A16',
+          800: '#0E0D1C',
+          700: '#141328',
+          600: '#1C1A36',
+        },
+        violet: {
+          50: '#F5F3FF',
+          100: '#EDE9FE',
+          200: '#DDD6FE',
+          300: '#C4B5FD',
+          400: '#A78BFA',
+          500: '#8B5CF6',
+          600: '#7C3AED',
+          700: '#6D28D9',
+          800: '#5B21B6',
+          900: '#4C1D95',
+          950: '#2E1065',
+        },
+        navy: {
+          800: '#0F142E',
+          900: '#090D22',
+          950: '#060813',
         },
         cyber: {
-          bg: '#080A10',
-          card: '#0F1322',
-          cardHover: '#161C33',
-          border: 'rgba(99, 102, 241, 0.2)',
-          accent: '#6366F1',
-          cyan: '#06B6D4',
-          violet: '#8B5CF6',
-          pink: '#EC4899',
+          bg: '#080711',
+          bgSecondary: 'rgba(13, 12, 26, 0.65)',
+          card: 'rgba(255, 255, 255, 0.045)',
+          cardHover: 'rgba(255, 255, 255, 0.075)',
+          border: 'rgba(167, 139, 250, 0.16)',
+          borderHover: 'rgba(196, 181, 253, 0.38)',
+          accent: '#A78BFA',
+          accentLight: '#C4B5FD',
+          cyan: '#38BDF8',
         },
-        luxury: {
-          bg: '#FAF7F2',
-          surface: '#FFFDF9',
-          surface2: '#F4EFE6',
-          border: 'rgba(180, 145, 100, 0.25)',
-          gold: '#C59B27',
-          amber: '#D97706',
-          dark: '#1C1E24',
-          subtext: '#575F6E'
-        }
       },
       fontFamily: {
-        sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
-        mono: ['Fira Code', 'JetBrains Mono', 'monospace'],
-        display: ['Plus Jakarta Sans', 'Outfit', 'sans-serif'],
+        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+        display: ['Plus Jakarta Sans', 'Inter', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
       animation: {
         'float-slow': 'float 6s ease-in-out infinite',
         'float-reverse': 'floatRev 7s ease-in-out infinite',
         'pulse-glow': 'pulseGlow 3s ease-in-out infinite',
-        'spin-slow': 'spin 20s linear infinite',
-        'shimmer': 'shimmer 2.5s infinite linear',
-        'gradient-x': 'gradientX 15s ease infinite',
+        'spin-slow': 'spin 30s linear infinite',
       },
       keyframes: {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-14px)' },
+          '50%': { transform: 'translateY(-10px)' },
         },
         floatRev: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(14px)' },
+          '50%': { transform: 'translateY(10px)' },
         },
         pulseGlow: {
-          '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-          '50%': { opacity: '0.8', transform: 'scale(1.05)' },
+          '0%, 100%': { opacity: '0.35', transform: 'scale(1)' },
+          '50%': { opacity: '0.75', transform: 'scale(1.03)' },
         },
-        shimmer: {
-          '0%': { backgroundPosition: '-200% 0' },
-          '100%': { backgroundPosition: '200% 0' },
-        },
-        gradientX: {
-          '0%, 100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' },
-        }
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'cyber-grid': 'linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px)',
-        'cream-grid': 'linear-gradient(to right, rgba(140, 110, 80, 0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(140, 110, 80, 0.06) 1px, transparent 1px)',
       }
     },
   },
   plugins: [],
 }
+
+
+

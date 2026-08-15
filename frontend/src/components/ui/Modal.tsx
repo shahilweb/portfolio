@@ -52,7 +52,7 @@ export const Modal: React.FC<ModalProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-slate-950/70 backdrop-blur-md"
+            className="fixed inset-0 bg-[#05040B]/85 backdrop-blur-md"
           />
 
           {/* Modal Card */}
@@ -63,20 +63,20 @@ export const Modal: React.FC<ModalProps> = ({
             transition={{ type: 'spring', duration: 0.4, bounce: 0.2 }}
             className={`
               relative w-full ${maxWidths[maxWidth]} my-8
-              bg-white/95 dark:bg-[#0F1322]/95 backdrop-blur-2xl
-              border border-amber-900/15 dark:border-indigo-500/30
-              rounded-2xl shadow-2xl overflow-hidden z-10
-              text-slate-900 dark:text-slate-100
+              bg-[#0D0B1C]/95 backdrop-blur-2xl
+              border border-violet-500/25 dark:border-violet-400/30
+              rounded-2xl shadow-[0_16px_50px_rgba(0,0,0,0.6)] overflow-hidden z-10
+              text-white
             `}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-amber-900/10 dark:border-white/10">
-              <h3 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+            <div className="flex items-center justify-between px-6 py-4 border-b border-violet-500/15">
+              <h3 className="text-lg font-bold tracking-tight text-white font-display">
                 {title}
               </h3>
               <button
                 onClick={onClose}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-200/50 dark:hover:bg-white/10 transition-colors"
+                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -93,3 +93,5 @@ export const Modal: React.FC<ModalProps> = ({
     </AnimatePresence>
   );
 };
+
+

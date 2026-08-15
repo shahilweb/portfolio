@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 
-type Theme = 'dark' | 'cream';
+type Theme = 'dark' | 'light';
 
 interface ThemeContextType {
   theme: Theme;
@@ -11,11 +11,11 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // Default to cream as requested in prompt, or saved preference
+  // Default to cinematic dark theme with light-violet accents
   const [theme, setThemeState] = useState<Theme>(() => {
     const saved = localStorage.getItem('shahil_portfolio_theme');
-    if (saved === 'dark' || saved === 'cream') return saved;
-    return 'cream'; // Warm light cream theme default
+    if (saved === 'dark' || saved === 'light') return saved;
+    return 'dark'; // Dark Obsidian & Light Violet Default
   });
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [theme]);
 
   const toggleTheme = () => {
-    setThemeState(prev => (prev === 'dark' ? 'cream' : 'dark'));
+    setThemeState(prev => (prev === 'dark' ? 'light' : 'dark'));
   };
 
   const setTheme = (newTheme: Theme) => {
@@ -52,3 +52,4 @@ export const useTheme = () => {
   }
   return context;
 };
+
